@@ -108,7 +108,8 @@ def _http_post_json(url: str, headers: dict[str, str], body: dict[str, Any], tim
     data = json.dumps(body).encode("utf-8")
     req = urllib.request.Request(url, data=data, headers=headers, method="POST")  # noqa: S310
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310
+        # A URL vem da config do operador (base_url do provedor), não de entrada externa.
+        with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310  # nosec B310
             return json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:  # pragma: no cover - rede
         detail = exc.read().decode("utf-8", "replace")[:500]

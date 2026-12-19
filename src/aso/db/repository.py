@@ -107,7 +107,7 @@ class _Impressoes:
 
 
 def _cols(row: object, exclude: tuple[str, ...] = ()) -> dict[str, Any]:
-    mapper = inspect(row).mapper  # type: ignore[union-attr]
+    mapper = inspect(row).mapper
     return {c.key: getattr(row, c.key) for c in mapper.column_attrs if c.key not in exclude}
 
 

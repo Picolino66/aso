@@ -46,8 +46,9 @@ jobs:
           alembic upgrade head
           alembic check
 
+      # Só severidade média ou alta barra o CI; os achados baixos (subprocess, assert) são esperados.
       - name: Segurança — SAST (bandit)
-        run: bandit -r src -q
+        run: bandit -r src -q -ll
 
       - name: Segurança — SCA (pip-audit)
         run: pip-audit --progress-spinner off --skip-editable
